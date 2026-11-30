@@ -305,8 +305,8 @@ body.bio {
   color: var(--ink);
   background-color: var(--accent);
   /* small horizontal padding; negative left margin keeps the link text aligned with the column */
-  padding: 0 4px;
-  margin-left: -4px;
+  padding: 0 2px;
+  margin-left: -2px;
   text-decoration: underline;
   text-decoration-color: var(--ink);
   text-decoration-thickness: 1px;
