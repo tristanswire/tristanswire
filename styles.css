@@ -315,7 +315,7 @@ body.bio {
 
 .bio-making-desc {
   font-weight: 400;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 
 /* 5 — footer */
