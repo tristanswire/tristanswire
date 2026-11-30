@@ -150,18 +150,18 @@ main {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   Landing page  —  index.html  (body.bio)
+   Landing page  -  index.html  (body.bio)
    Link-in-bio for the personal brand. Warm, editorial, one screen.
    Namespaced under body.bio so it never touches the legacy pages.
    ══════════════════════════════════════════════════════════════ */
 
 body.bio {
-  --paper: #FBF8F3;
-  --ink: #1C1917;
-  --ink-soft: #55504A;
-  --ink-faint: #746D64;
-  --accent: #B5451F;           /* warm rust — the one accent */
-  --rule: rgba(28, 25, 23, 0.12);
+  --paper: #FFFFFF;
+  --ink: #111111;
+  --ink-soft: #4A4A4A;
+  --ink-faint: #6E6E6E;
+  --accent: #C8F031;           /* volt: ONLY ever a background behind --ink text, never text, border or underline on white */
+  --rule: #E5E5E5;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
   background-color: var(--paper);
   color: var(--ink);
@@ -180,7 +180,7 @@ body.bio {
   margin: 0 auto;
 }
 
-/* 1 — identity */
+/* 1 - identity */
 .bio-photo {
   width: 88px;
   height: 88px;
@@ -206,7 +206,7 @@ body.bio {
   color: var(--ink-soft);
 }
 
-/* 2 — email capture */
+/* 2 - email capture */
 .bio-signup {
   margin-top: 44px;
   padding-top: 44px;
@@ -231,7 +231,7 @@ body.bio {
   margin-bottom: 24px;
 }
 
-/* beehiiv-hosted embed — the loader injects its own iframe/markup here.
+/* beehiiv-hosted embed - the loader injects its own iframe/markup here.
    We can only control the container: full width up to the page column,
    and comfortably tappable at ~375px. */
 .newsletter-embed {
@@ -253,7 +253,7 @@ body.bio {
   color: var(--ink-faint);
 }
 
-/* 3 — start here */
+/* 3 - start here */
 .bio-starthere {
   margin-top: 52px;
 }
@@ -262,16 +262,16 @@ body.bio {
   font-size: 16px;
   font-weight: 500;
   color: var(--ink);
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 2px solid var(--ink);
   padding-bottom: 2px;
   transition: color 0.15s ease;
 }
 
 .bio-starthere-link:hover {
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 
-/* 4 — making (quiet list of things I build) */
+/* 4 - making (quiet list of things I build) */
 .bio-making {
   border-top: 1px solid var(--rule);
   margin-top: 52px;
@@ -302,14 +302,23 @@ body.bio {
 
 .bio-making-name {
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--ink);
+  background-color: var(--accent);
+  /* small horizontal padding; negative left margin keeps the link text aligned with the column */
+  padding: 0 4px;
+  margin-left: -4px;
   text-decoration: underline;
-  text-decoration-color: rgba(28, 25, 23, 0.25);
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 1px;
   text-underline-offset: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .bio-making-name:hover {
   color: var(--accent);
+  background-color: var(--ink);
   text-decoration-color: var(--accent);
 }
 
@@ -318,7 +327,7 @@ body.bio {
   color: var(--ink-soft);
 }
 
-/* 5 — footer */
+/* 5 - footer */
 .bio-footer {
   margin-top: 44px;
   padding: 44px 0 0;
@@ -340,10 +349,12 @@ body.bio {
 }
 
 .bio-footer a:hover {
-  color: var(--accent);
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
-/* Contact icons — inherit the muted link color via currentColor */
+/* Contact icons - inherit the muted link color via currentColor */
 .bio-footer-icon {
   width: 17px;
   height: 17px;
@@ -354,6 +365,12 @@ body.bio {
   border-top: 1px solid var(--rule);
   padding-top: 44px;
   margin-top: 44px;
+}
+
+/* Focus ring is ink, never volt (volt fails contrast on white) */
+body.bio :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
 @media (max-width: 480px) {
