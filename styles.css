@@ -159,7 +159,7 @@ body.bio {
   --paper: #FBF8F3;
   --ink: #1C1917;
   --ink-soft: #55504A;
-  --ink-faint: #8A837A;
+  --ink-faint: #746D64;
   --accent: #B5451F;           /* warm rust — the one accent */
   --rule: rgba(28, 25, 23, 0.12);
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -315,7 +315,7 @@ body.bio {
 
 .bio-making-desc {
   font-weight: 400;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 
 /* 5 — footer */
